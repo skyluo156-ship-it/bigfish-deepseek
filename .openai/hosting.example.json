@@ -1,0 +1,5 @@
+{
+  "project_id": "YOUR_SITES_PROJECT_ID",
+  "capabilities": ["mcp"],
+  "d1": "DB"
+}
