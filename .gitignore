@@ -1,21 +1,34 @@
-# Local build, dependencies and provider state
-dist/
-node_modules/
-.wrangler/
-.openai/hosting.json
-site.tar.gz
-*.tar.gz
-*.zip
-*.log
-.DS_Store
-
-# Credentials and local databases
+# Local credentials, signing identities and databases
 .env
 .env.*
 .dev.vars*
 *.pem
-*.p12
 *.key
+*.p12
+*.jks
+*.keystore
 *.sqlite*
 *.db
 *.db-*
+local.properties
+keystore.properties
+# Generated files and full model checkpoints
+__pycache__/
+*.pyc
+.venv/
+*.log
+*.safetensors
+*.bin
+*.gguf
+!BigFishAgent/android/assets/direct.gguf
+!BigFishAgent/android/assets/compact.gguf
+.tools/
+tools/
+build-*/
+training/
+dist/
+*.apk
+*.zip
+!release/BigFish-1.3.0.apk
+!release/BigFish-1.3.0-source.zip
+.DS_Store

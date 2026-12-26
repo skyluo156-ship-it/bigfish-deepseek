@@ -1,1 +1,0 @@
-ALTER TABLE fish_connections ADD COLUMN delegate INTEGER NOT NULL DEFAULT 0;

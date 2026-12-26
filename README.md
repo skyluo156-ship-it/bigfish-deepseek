@@ -1,56 +1,23 @@
-# 大肥鱼 · DeepSeek
+# 大肥鱼+ · Android 1.3.0
 
-在 ChatGPT 中向 DeepSeek 提问，或把可分享的翻译、分类、改写等小任务合并交给 Flash。GPT 可以同时处理其他工作，最后核对结果、补上漏项。这里保存插件服务端、私人设置页、数据库迁移和测试。
+在 64 位 ARM 安卓手机上运行 DeepSeek R1 蒸馏版 1.5B，也可以用自己的 DeepSeek API Key 直连云端。支持 Android 8.0 及以上。
 
-## 手机上获取密钥
+**[下载安卓安装包 · 8.7 MiB](https://github.com/skyluo156-ship-it/bigfish-deepseek/raw/refs/heads/android-1.3.0/release/BigFish-1.3.0.apk)**　·　[下载源码和增量补丁](https://github.com/skyluo156-ship-it/bigfish-deepseek/raw/refs/heads/android-1.3.0/release/BigFish-1.3.0-source.zip)　·　[下载离线测试报告](https://github.com/skyluo156-ship-it/bigfish-deepseek/raw/refs/heads/android-1.3.0/release/BigFish-1.3.0-test.html)　·　[校验值](release/SHA256SUMS)
 
-1. 用手机浏览器打开 [DeepSeek 开放平台的 API Keys 页面](https://platform.deepseek.com/api_keys)。登录后若停在首页，在同一浏览器重新打开该链接。
-2. 在开放平台选择创建 API Key。如果点了没反应，先刷新密钥列表，检查是否已生成。没有新增时可在 Chrome 菜单选择桌面版网站再试。还不行时可查看 [官方服务状态](https://status.deepseek.com/)。
-3. 回到插件的私人设置页。密钥只填入 API Key 输入框，选择模型，按需开启「简单任务自动分工」，点击验证。插件只用模型列表验证绑定。实际推理消耗 DeepSeek API 余额，详见 [官方价格](https://api-docs.deepseek.com/zh-cn/quick_start/pricing)。
-4. 在 ChatGPT 里选中「大肥鱼 · DeepSeek」。可以说「问问大肥鱼，月亮为什么总有一面朝向地球？把原话给我」。需要分工时，可以说「把这批公开标题交给大肥鱼做分类，你核对后给我一份表」。
+<img src="BigFishAgent/preview/home.png" width="250" alt="大肥鱼加号聊天首页"> <img src="BigFishAgent/preview/models.png" width="250" alt="选择本地权重和云端模型">
 
-设置页里的「获取密钥」在当前窗口直接打开官网。「复制网址」只复制官网地址。即使剪贴板权限被拒绝，也可在展开的帮助中长按网址手动复制。
+## 开始聊天
 
-GitHub 负责保存源码。创建或撤销真实密钥都要在 DeepSeek 开放平台完成。不要把密钥放进源码、仓库设置截图、聊天、Issue 或提交记录。
+- **本地模式**　选择「R1 · 自动」。计算、部分口语改写、逐字复述和词典可直接使用。完整本地聊天需一次下载约 1.12 GB 的底模，或者导入同版 GGUF。
+- **权重选择**　轻量和标准两份 LoRA 已随 APK 提供。点顶部模型名可固定一种补丁或切回原始权重，最新回答下方可做同题对照。
+- **云端模式**　点「用自己的 API Key 聊天」，在应用内填写个人密钥。云端按用量计费，本地补丁仅在手机运行。请勿把密钥写入源码、提交记录或 Issue。
 
-## 无密钥验证
+从 1.2.0 迁移时请保留旧版。新版使用独立包名 `net.sky.fish.plus` 和新签名，可与旧版并存。聊天记录、Key 与旧应用私有目录中的底模不会自动迁移。
 
-使用 Node.js 24 和 Bash，无需安装第三方依赖。测试使用内存 SQLite 和模拟的 API 响应，既不联网也不扣费。
+## 测试和局限
 
-```bash
-npm test
-npm run build
-npm run validate
-npm run dev
-```
+针对性测试共 21 题。13 题由本机工具或规则处理，全部达标。模型生成 8 题，其中 1 题达标、4 题部分达标、3 题未达标。小模型对复杂因果问题仍会答偏。测试覆盖 Linux 本地推理、打包页面回放、签名与文件校验，尚未在实体安卓手机上验证。
 
-在浏览器打开终端显示的本机地址。预览只展示设置界面，禁用真实绑定和推理。构建命令在缺少部署配置时使用示例模板，便于离线检查。请勿在开发预览中输入真实密钥。
+[逐题复核](BigFishAgent/android/tests/review.json) · [实际输出](BigFishAgent/android/tests/smart-results.json) · [编译、使用与复测](BigFishAgent/README.md) · [权重说明](BigFishAgent/weights/README.md) · [第三方许可](BigFishAgent/licenses)
 
-## 工具
-
-| 名称 | 用途 | 主要参数 |
-| --- | --- | --- |
-| `ask_deepseek` | 直接拿回模型的最终回答 | `question` 和可选的 `mode`，支持 `flash` 或 `pro` |
-| `delegate_simple_tasks` | 启用分工后将同类工作合为一次 Flash 请求 | `kind` 和 `tasks` 数组 |
-| `deepseek_status` | 获取绑定状态、自动分工开关和设置入口 | 可选 `verify`，为真时检查官方接口 |
-
-自动分工由支持工具调用的客户端决定何时发起。服务端检查账号绑定和分工开关，再发送本批材料。关闭开关后仍可按需直接提问。这个项目不监控聊天，也不读取其他对话。
-
-每批 1 到 8 项，单项最多 4000 个 UTF-16 单元，总计最多 8000 个，输出上限 2048 个 token。超时为 14 秒，无自动重试。按从 1 开始的编号对齐 `items`，检查 `missing` 中的漏项。结果仅用作草稿。只提交允许分享的非敏感材料。常见凭据和联系方式的格式检查无法识别所有隐私信息。
-
-## 部署到自己的私人环境
-
-本项目依赖 ChatGPT Sites 提供的访问控制和用户身份、Cloudflare Worker、D1 数据库，以及 Sites 的 MCP 插件发布功能。GitHub Pages 只能托管静态内容，不能运行此后端。
-
-1. 在自己的 Sites 环境中建立私有项目。保留环境提供的项目编号、MCP 能力和名为 `DB` 的 D1 绑定。首次配置可将 `.openai/hosting.example.json` 复制为 `.openai/hosting.json`，再填入自己的项目编号。实际配置已被忽略。
-2. 在托管环境的加密变量中配置 `FISH_WRAP_KEY`，值使用全新生成的 32 字节随机数的 Base64 编码。这是保护存储的服务端密钥，与用户的 DeepSeek API Key 分开管理。不要放入前端、仓库或日志。
-3. 依序应用 `drizzle/` 中的 SQL 迁移。通过 Sites 的发布流程构建并私有发布。构建入口是 `scripts/build.sh`，Worker 入口为 `dist/server/index.js`。服务通过 `POST /mcp` 提供工具，网站根路径提供设置页。
-4. 在自己的 ChatGPT 账户里连接该私人插件，打开私有页面绑定密钥。先检查连接状态，再发送需要付费的提问。
-
-仅在可信的身份网关后运行。若改用其他托管平台，必须先提供独立可靠的身份验证，不能信任公网客户端自行填写的身份请求头。
-
-## 数据与撤销
-
-- 插件数据库仅保存站点内用户标识、AES-GCM 加密后的密钥、模式、分工开关和更新时间，不建问答历史表。请求正文按功能发送到 DeepSeek 官方接口。
-- 解除绑定会删除本插件保存的密钥密文。若需撤销原密钥，请在 DeepSeek 开放平台操作。更换服务端加密密钥前请规划好重新绑定。
-- 版本 1.1.1 改进了手机端的密钥入口，增加手动复制，并按当前部署地址生成设置链接。
+当前分支只保存安卓版和配套的 Python 实验代码。ChatGPT 插件服务端见 [main 分支](https://github.com/skyluo156-ship-it/bigfish-deepseek/tree/main)。

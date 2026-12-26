@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>大肥鱼+</title><style>/*__CSS__*/</style></head>
+<body>
+<div id="app">
+<header>
+  <button class="icon" id="history" aria-label="历史对话" data-i="menu"></button>
+  <button id="chooseModel"><b>大肥鱼+</b><span id="modelName">R1 · 1.5B</span><i data-i="down"></i></button>
+  <span class="fill"></span>
+  <button class="icon" id="new" aria-label="新对话" data-i="new"></button>
+  <button class="icon" id="settings" aria-label="设置" data-i="sliders"></button>
+</header>
+<main id="main">
+  <div id="home">
+    <div id="intro">
+      <svg id="fish" viewBox="0 0 300 174" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+         <linearGradient id="sea" x1=".22" y1="0" x2=".8" y2="1"><stop stop-color="#4da5ff"/><stop offset=".53" stop-color="#316cf6"/><stop offset="1" stop-color="#1942bc"/></linearGradient>
+         <linearGradient id="belly" x1=".5" y1=".2" x2=".5" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d6edff"/></linearGradient>
+         <linearGradient id="fin" x1=".1" y1="0" x2=".6" y2="1"><stop stop-color="#64ceff"/><stop offset="1" stop-color="#2660e9"/></linearGradient>
+        </defs>
+        <ellipse cx="148" cy="155" rx="70" ry="5" fill="#c5ddff" opacity=".56"/>
+        <g fill="none" stroke="#9dcaff" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="57" cy="54" r="6"/><circle cx="39" cy="32" r="9"/><circle cx="41" cy="74" r="2.3" fill="#9dcaff"/>
+          <path d="M256 79q14 -6 20 -5M256 90q8 1 11 3M40 119h15m-8 5h13"/>
+        </g>
+        <g fill="#ffbf43"><path d="M200 17q2 11 12 12q-10 2 -12 12q-2-10-12-12q10-1 12-12"/><circle cx="218" cy="21" r="3.5"/></g>
+        <g transform="rotate(-6 150 87)">
+          <path d="M127 54Q136 24 163 25Q175 25 166 35L157 54" fill="url(#fin)"/>
+          <path d="M188 87C210 83 218 61 241 60Q258 59 246 76Q240 84 232 91Q250 106 246 115Q241 127 216 110Q203 99 188 100Z" fill="url(#fin)"/>
+          <path d="M65 85C71 54 107 34 145 42C177 48 186 72 216 89C193 124 159 146 109 135C79 129 57 110 65 85Z" fill="url(#sea)"/>
+          <path d="M65 104C80 102 98 102 112 96C147 81 178 104 214 90Q187 131 147 136Q89 144 65 104" fill="url(#belly)"/>
+          <path d="M65 101Q77 107 87 96" stroke="#13336f" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+          <ellipse cx="98" cy="79" rx="7.8" ry="9" fill="#0d2956"/><circle cx="100" cy="76" r="2.7" fill="#fff"/>
+          <path d="M89 63Q96 58 103 61" stroke="#193b94" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+          <ellipse cx="115" cy="90" rx="8.8" ry="4.4" fill="#ffa99b"/>
+          <path d="M141 96C159 82 179 99 172 110Q169 118 148 109Q133 102 141 96Z" fill="url(#fin)"/>
+          <path d="M110 51Q124 46 138 49" stroke="#a2e5ff" stroke-width="5" stroke-linecap="round" opacity=".8" fill="none"/>
+          <path d="M151 56L151 56.1" stroke="#95d7ff" stroke-linecap="round" stroke-width="4.5"/>
+        </g>
+      </svg>
+      <h1>在呢，聊点啥？</h1>
+      <p id="subtitle">想听实话，还是想一起想办法？</p>
+      <button class="primary" id="connect">填写 API Key<i data-i="arrow"></i></button>
+      <button class="link" id="apiShortcut" hidden>用自己的 API Key 聊天</button>
+    </div>
+    <div id="examples">
+      <div class="caption">试着问我 <button id="shuffle"><i data-i="rotate"></i>换一组</button></div>
+      <div id="picks"></div>
+    </div>
+  </div>
+  <div id="turns"></div>
+</main>
+<footer>
+ <div id="controls">
+  <button id="tone"><i data-i="sound"></i><span id="style">直说</span><i data-i="down"></i></button>
+  <button id="drive" hidden><i data-i="fish"></i><span id="disk">底模</span></button>
+  <button id="think"><i data-i="spark"></i>深度思考</button>
+  <button id="web"><i data-i="globe"></i>联网</button>
+  <button id="note" aria-label="本对话固定记忆"><i data-i="pin"></i></button>
+ </div>
+ <div id="composer">
+   <textarea id="text" rows="1" placeholder="发消息给大肥鱼+…" aria-label="输入消息" maxlength="24000"></textarea>
+   <button id="send" aria-label="发送" data-i="up"></button>
+ </div>
+ <div id="hint">直连 DeepSeek · API 按用量计费</div>
+</footer>
+</div>
+<div id="veil" hidden>
+  <section id="sheet" role="dialog" aria-modal="true" aria-labelledby="heading">
+    <div class="grab"></div>
+    <div class="bar"><h2 id="heading"></h2><button class="icon" id="close" aria-label="关闭" data-i="x"></button></div>
+    <div id="panel"></div>
+  </section>
+</div>
+<div id="toast" role="status" hidden></div>
+<script>/*__JS__*/</script>
+</body></html>
